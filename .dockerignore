@@ -1,0 +1,9 @@
+target
+data
+docs
+deploy
+.git
+*.db
+*.key
+config.toml
+target

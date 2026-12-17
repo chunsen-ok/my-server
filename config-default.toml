@@ -1,0 +1,26 @@
+# my-server 后端默认配置
+# 复制为 config.toml 后按需修改；密钥不要写入本文件。
+
+[server]
+bind = "127.0.0.1:8080"
+static_dir = "web"
+request_timeout_secs = 15
+body_limit_bytes = 16384
+
+[database]
+path = "data/my-server.db"
+key_env = "MY_SERVER_DB_KEY"
+key_file = "data/db.key"
+backup_dir = "data/backups"
+auto_backup_before_migrate = true
+pool_size = 4
+
+[security]
+cookie_secure = true
+session_ttl_days = 30
+allow_registration = false
+login_max_attempts = 5
+login_window_secs = 300
+
+[app]
+default_timezone = "Asia/Shanghai"
