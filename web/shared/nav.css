@@ -1,0 +1,155 @@
+/* my-server 通用导航栏样式（独立于各应用主题，只作用于 .ms-nav 作用域）。 */
+:root {
+  --ms-nav-height: 56px;
+  --ms-nav-bg: rgba(252, 250, 243, 0.9);
+  --ms-nav-line: #d9d4c6;
+  --ms-nav-ink: #191c18;
+  --ms-nav-muted: #696c61;
+  --ms-nav-cream: #fffdf6;
+  --ms-nav-lime: #c9f269;
+}
+
+.ms-nav {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  min-height: var(--ms-nav-height);
+  background: var(--ms-nav-bg);
+  border-bottom: 1px solid var(--ms-nav-line);
+  -webkit-backdrop-filter: saturate(140%) blur(14px);
+  backdrop-filter: saturate(140%) blur(14px);
+}
+
+.ms-nav-inner {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  width: min(100%, 1080px);
+  min-height: var(--ms-nav-height);
+  margin: 0 auto;
+  padding: 8px 18px;
+}
+
+.ms-nav-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  flex: 0 0 auto;
+  color: var(--ms-nav-ink);
+  text-decoration: none;
+  border-radius: 12px;
+}
+
+.ms-nav-brand:focus-visible,
+.ms-nav-link:focus-visible {
+  outline: 2px solid #ff5c35;
+  outline-offset: 2px;
+}
+
+.ms-nav-mark {
+  display: grid;
+  place-items: center;
+  width: 34px;
+  height: 34px;
+  border-radius: 11px;
+  background: var(--ms-nav-ink);
+  color: var(--ms-nav-lime);
+  font: 800 17px/1 "Inter", "PingFang SC", system-ui, sans-serif;
+  box-shadow: 0 3px 0 rgba(25, 28, 24, 0.16);
+}
+
+.ms-nav-brand-text {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  line-height: 1;
+}
+
+.ms-nav-brand-text strong {
+  font: 800 16px/1 "Inter", "PingFang SC", system-ui, sans-serif;
+  letter-spacing: 0.01em;
+}
+
+.ms-nav-brand-text small {
+  font: 700 8px/1 "DIN Alternate", "Bahnschrift", "Inter", sans-serif;
+  letter-spacing: 0.14em;
+  color: var(--ms-nav-muted);
+  white-space: nowrap;
+}
+
+.ms-nav-links {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 4px;
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.ms-nav-links::-webkit-scrollbar {
+  display: none;
+}
+
+.ms-nav-link {
+  display: inline-flex;
+  align-items: baseline;
+  gap: 5px;
+  flex: 0 0 auto;
+  padding: 8px 12px;
+  border-radius: 999px;
+  color: var(--ms-nav-muted);
+  font: 700 13px/1 "Inter", "PingFang SC", "Microsoft YaHei", system-ui, sans-serif;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: background 0.16s ease, color 0.16s ease;
+}
+
+.ms-nav-link small {
+  font: 700 9px/1 "DIN Alternate", "Bahnschrift", "Inter", sans-serif;
+  letter-spacing: 0.08em;
+  opacity: 0.62;
+}
+
+.ms-nav-link:hover {
+  background: rgba(25, 28, 24, 0.06);
+  color: var(--ms-nav-ink);
+}
+
+.ms-nav-link.is-active {
+  background: var(--ms-nav-ink);
+  color: var(--ms-nav-cream);
+}
+
+.ms-nav-link.is-active small {
+  color: var(--ms-nav-lime);
+  opacity: 1;
+}
+
+.ms-nav-soon {
+  padding: 2px 5px;
+  border: 1px solid currentColor;
+  border-radius: 999px;
+  font-size: 8px;
+  opacity: 0.7;
+}
+
+@media (max-width: 460px) {
+  .ms-nav-inner {
+    gap: 10px;
+    padding: 8px 12px;
+  }
+
+  .ms-nav-brand-text small {
+    display: none;
+  }
+
+  .ms-nav-link {
+    padding: 8px 10px;
+  }
+
+  .ms-nav-link small {
+    display: none;
+  }
+}

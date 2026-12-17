@@ -1,0 +1,31 @@
+[Unit]
+Description=my-server · 个人多应用后端
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=my-server
+Group=my-server
+WorkingDirectory=/opt/my-server
+ExecStart=/opt/my-server/my-server serve
+Environment=MY_SERVER_CONFIG=/etc/my-server/config.toml
+# 推荐：EnvironmentFile=/etc/my-server/my-server.env（chmod 600）提供 MY_SERVER_DB_KEY；
+# 或者不设置 MY_SERVER_DB_KEY，让服务首次启动自动生成 /var/lib/my-server/db.key（0600）
+EnvironmentFile=-/etc/my-server/my-server.env
+StateDirectory=my-server
+StateDirectoryMode=0700
+Restart=on-failure
+RestartSec=3
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/my-server
+RestrictAddressFamilies=AF_INET AF_INET6 AF_UNIX
+CapabilityBoundingSet=
+LockPersonality=true
+MemoryDenyWriteExecute=true
+
+[Install]
+WantedBy=multi-user.target

@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#F2EFE5" />
+  <meta name="description" content="my-server —— 一个后端，多个个人小应用。" />
+  <title>my-server · 应用中心</title>
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="stylesheet" href="/shared/nav.css" />
+  <link rel="stylesheet" href="/portal.css" />
+  <script src="/shared/apps.js" defer></script>
+  <script src="/shared/nav.js" defer></script>
+  <script src="/portal.js" defer></script>
+</head>
+<body class="portal">
+  <div id="app-nav"></div>
+
+  <main class="portal-main">
+    <section class="portal-hero" aria-labelledby="portal-title">
+      <div class="portal-hero-copy">
+        <p class="portal-eyebrow">MY-SERVER · PERSONAL APP HUB</p>
+        <h1 id="portal-title">一个后端，<br />多个小应用。</h1>
+        <p class="portal-lead">
+          统一入口、统一账号与加密数据存储。每个应用保持独立，互不打扰，又共享同一套基础设施。
+        </p>
+        <div class="portal-chips" aria-label="平台能力">
+          <span class="portal-chip">统一账号会话</span>
+          <span class="portal-chip">SQLCipher 加密</span>
+          <span class="portal-chip">单二进制部署</span>
+        </div>
+      </div>
+      <div class="portal-hero-art" aria-hidden="true">
+        <span class="portal-orbit"></span>
+        <span class="portal-blob portal-blob-lime">M</span>
+        <span class="portal-blob portal-blob-orange">多</span>
+        <span class="portal-tile portal-tile-top">APP 01</span>
+        <span class="portal-tile portal-tile-bottom">SHARED CORE</span>
+      </div>
+    </section>
+
+    <section class="portal-section" aria-labelledby="apps-title">
+      <div class="portal-section-head">
+        <div>
+          <p class="portal-eyebrow">APPS</p>
+          <h2 id="apps-title">应用</h2>
+        </div>
+        <p class="portal-section-note">点击卡片进入对应应用</p>
+      </div>
+      <div class="portal-apps" id="apps-grid"></div>
+    </section>
+
+    <section class="portal-section" aria-labelledby="platform-title">
+      <div class="portal-section-head">
+        <div>
+          <p class="portal-eyebrow">PLATFORM</p>
+          <h2 id="platform-title">共享底座</h2>
+        </div>
+      </div>
+      <div class="portal-features">
+        <article class="portal-feature">
+          <span class="portal-feature-icon" aria-hidden="true">01</span>
+          <h3>统一账号</h3>
+          <p>一次登录，所有应用共用会话；用户数据按账号隔离，密码使用 Argon2id 哈希。</p>
+        </article>
+        <article class="portal-feature">
+          <span class="portal-feature-icon" aria-hidden="true">02</span>
+          <h3>加密与迁移</h3>
+          <p>SQLCipher 全库加密，版本化迁移与应用私有表前缀，升级前自动生成加密备份。</p>
+        </article>
+        <article class="portal-feature">
+          <span class="portal-feature-icon" aria-hidden="true">03</span>
+          <h3>同源托管</h3>
+          <p>后端直接托管所有静态前端，共用一套响应式导航栏，无需额外的前端构建链。</p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="portal-footer">
+    <span>my-server</span>
+    <span>个人应用后端 · 应用独立演进</span>
+  </footer>
+</body>
+</html>

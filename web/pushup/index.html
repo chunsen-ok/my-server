@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#F2EFE5" />
+  <meta name="description" content="撑住 —— 一个专注每日俯卧撑打卡的手机端小应用。今天，撑住了吗？" />
+  <title>撑住 · 每日俯卧撑打卡</title>
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="stylesheet" href="/shared/nav.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <script src="/shared/apps.js" defer></script>
+  <script src="/shared/nav.js" defer></script>
+</head>
+<body>
+  <div id="app-nav"></div>
+
+  <!-- 图标库：统一用 currentColor 描边 -->
+  <svg class="svg-sprite" aria-hidden="true" focusable="false">
+    <symbol id="i-home" viewBox="0 0 24 24">
+      <path d="M3.5 10.8 12 3.5l8.5 7.3" />
+      <path d="M5.5 9.5V20h13V9.5" />
+      <path d="M9.5 20v-5.5h5V20" />
+    </symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24">
+      <rect x="3.5" y="5" width="17" height="15.5" rx="3" />
+      <path d="M8 3v4M16 3v4M3.5 10h17" />
+      <path d="M8 14h2M14 14h2M8 17.2h2M14 17.2h2" />
+    </symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24">
+      <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z" />
+      <path d="M7 6H4v1.5A3.5 3.5 0 0 0 7.5 11M17 6h3v1.5A3.5 3.5 0 0 1 16.5 11" />
+    </symbol>
+    <symbol id="i-flame" viewBox="0 0 24 24">
+      <path d="M12 22c4.1 0 7-2.8 7-6.9 0-3.2-2.1-5.4-3.6-7.3-.7-1-1.4-2.4-1.4-4.1-2.2 1.3-3.5 3.4-3.8 5.9-1-.7-1.7-1.8-2-3.1C6.4 8.7 5 11.2 5 14.4 5 19 8 22 12 22Z" />
+    </symbol>
+    <symbol id="i-check" viewBox="0 0 24 24">
+      <path d="m4.5 12.5 4.8 4.8L19.5 7" />
+    </symbol>
+    <symbol id="i-arrow-up" viewBox="0 0 24 24">
+      <path d="M12 19V5M6 11l6-6 6 6" />
+    </symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24">
+      <path d="M12 5v14M5 12h14" />
+    </symbol>
+    <symbol id="i-minus" viewBox="0 0 24 24">
+      <path d="M5 12h14" />
+    </symbol>
+    <symbol id="i-close" viewBox="0 0 24 24">
+      <path d="M6 6l12 12M18 6 6 18" />
+    </symbol>
+    <symbol id="i-chevron-left" viewBox="0 0 24 24">
+      <path d="m15 5-7 7 7 7" />
+    </symbol>
+    <symbol id="i-chevron-right" viewBox="0 0 24 24">
+      <path d="m9 5 7 7-7 7" />
+    </symbol>
+    <symbol id="i-edit" viewBox="0 0 24 24">
+      <path d="M4 20h4L18.7 9.3a2.1 2.1 0 0 0-3-3L5 17v3Z" />
+      <path d="m13.8 7.2 3 3" />
+    </symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24">
+      <path d="m12 3 1.9 5.1L19 10l-5.1 1.9L12 17l-1.9-5.1L5 10l5.1-1.9L12 3Z" />
+      <path d="M19 16v4M17 18h4" />
+    </symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24">
+      <rect x="5" y="10" width="14" height="10.5" rx="2.8" />
+      <path d="M8 10V7.2a4 4 0 0 1 8 0V10M12 14v2.5" />
+    </symbol>
+    <symbol id="i-target" viewBox="0 0 24 24">
+      <circle cx="12" cy="12" r="8.5" />
+      <circle cx="12" cy="12" r="4.5" />
+      <circle cx="12" cy="12" r="0.8" />
+    </symbol>
+    <symbol id="i-bolt" viewBox="0 0 24 24">
+      <path d="M13 2.5 5 13.5h6l-1 8 9-12h-6l1-7Z" />
+    </symbol>
+    <symbol id="i-dumbbell" viewBox="0 0 24 24">
+      <path d="M6.5 8v8M3.5 10v4M17.5 8v8M20.5 10v4M6.5 12h11" />
+    </symbol>
+    <symbol id="i-crown" viewBox="0 0 24 24">
+      <path d="m3.5 7.5 5 4L12 4l3.5 7.5 5-4-1.8 11H5.3L3.5 7.5Z" />
+      <path d="M5.5 15.5h13" />
+    </symbol>
+    <symbol id="i-logout" viewBox="0 0 24 24">
+      <path d="M10 4H6.5A2.5 2.5 0 0 0 4 6.5v11A2.5 2.5 0 0 0 6.5 20H10" />
+      <path d="M15 8l4 4-4 4M19 12H9" />
+    </symbol>
+  </svg>
+
+  <!-- 桌面端背景装饰 -->
+  <div class="page-decor" aria-hidden="true">
+    <span class="decor-word decor-word-top">PUSH</span>
+    <span class="decor-word decor-word-bottom">UP</span>
+    <span class="decor-orbit"></span>
+    <span class="decor-dot decor-dot-one"></span>
+    <span class="decor-dot decor-dot-two"></span>
+  </div>
+
+  <!-- 登录 / 启动状态挂载点 -->
+  <div id="auth-root" class="auth-root"></div>
+
+  <div class="app" id="app" hidden>
+    <header class="topbar">
+      <button class="brand" type="button" data-goto="today" aria-label="撑住，回到今日">
+        <span class="brand-mark" aria-hidden="true">撑</span>
+        <span class="brand-text">
+          <strong>撑住</strong>
+          <small>PUSH-UP CLUB</small>
+        </span>
+      </button>
+      <div class="topbar-right">
+        <button class="streak-chip" type="button" data-goto="badges" aria-label="查看连续打卡与成就">
+          <span class="streak-chip-icon">
+            <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-flame"></use></svg>
+          </span>
+          <span class="streak-chip-copy">
+            <b id="topbar-streak">0</b>
+            <small>天连续</small>
+          </span>
+        </button>
+        <button class="logout-btn" type="button" data-action="logout" aria-label="退出登录" title="退出登录">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-logout"></use></svg>
+        </button>
+      </div>
+    </header>
+
+    <main class="view" id="view"></main>
+
+    <nav class="tabbar" aria-label="主要导航">
+      <span class="tab-indicator" id="tab-indicator" aria-hidden="true"></span>
+      <button class="tab is-active" type="button" data-goto="today" data-tab="today" aria-current="page">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-home"></use></svg>
+        <span>今日</span>
+      </button>
+      <button class="tab" type="button" data-goto="history" data-tab="history">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-calendar"></use></svg>
+        <span>记录</span>
+      </button>
+      <button class="tab" type="button" data-goto="badges" data-tab="badges">
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#i-trophy"></use></svg>
+        <span>成就</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- 底部弹层挂载点 -->
+  <div id="sheet-root"></div>
+  <!-- 轻提示 -->
+  <div id="toast-root" class="toast-root" role="status" aria-live="polite"></div>
+  <!-- 打卡礼花 -->
+  <canvas id="confetti" class="confetti-canvas" aria-hidden="true"></canvas>
+
+  <script src="api.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

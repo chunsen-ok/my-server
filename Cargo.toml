@@ -1,0 +1,42 @@
+[package]
+name = "my-server"
+version = "0.1.0"
+edition = "2024"
+description = "my-server · 个人多应用后端（首个应用：撑住 Pushup）"
+publish = false
+
+[[bin]]
+name = "my-server"
+path = "src/main.rs"
+
+[dependencies]
+anyhow = "1"
+argon2 = "0.5"
+axum = { version = "0.8" }
+base64 = "0.22"
+chrono = { version = "0.4", features = ["serde", "clock"] }
+chrono-tz = "0.10"
+clap = { version = "4", features = ["derive"] }
+deadpool-sqlite = { version = "0.14", features = ["bundled-sqlcipher"] }
+hex = "0.4"
+rand = "0.8"
+refinery = { version = "0.10", features = ["rusqlite"] }
+rpassword = "7"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+sha2 = "0.10"
+thiserror = "2"
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "signal", "time", "net"] }
+toml = "0.8"
+tower-http = { version = "0.6", features = ["fs", "trace", "set-header", "timeout", "compression-gzip"] }
+tracing = "0.1"
+tracing-subscriber = { version = "0.3", features = ["env-filter", "fmt"] }
+zeroize = { version = "1", features = ["derive"] }
+
+[dev-dependencies]
+http-body-util = "0.1"
+tower = { version = "0.5", features = ["util"] }
+
+[profile.release]
+lto = "thin"
+strip = true
