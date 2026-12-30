@@ -1,8 +1,9 @@
 # syntax=docker/dockerfile:1
 
+FROM rust:1.97-trixie AS builder
+
 ENV CARGO_REGISTRIES_CRATES_IO_PROTOCOL=sparse
 
-FROM rust:1.97-trixie AS builder
 RUN apt-get update \
     && apt-get install -y --no-install-recommends build-essential pkg-config libssl-dev \
     && rm -rf /var/lib/apt/lists/*
@@ -15,7 +16,9 @@ COPY sqls ./sqls
 COPY src ./src
 COPY web ./web
 COPY config-default.toml ./
-RUN cargo build --release --locked
+# COPY 会保留宿主机 mtime（早于占位构建的产物），必须 touch 强制 cargo 重新编译真正的源码
+RUN find src sqls -type f -exec touch {} + \
+    && cargo build --release --locked
 
 FROM debian:13-slim
 RUN apt-get update \
